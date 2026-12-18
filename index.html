@@ -211,6 +211,12 @@ border:1px solid rgba(255,94,122,.45);border-radius:14px;background:linear-gradi
 @keyframes pulso{0%{box-shadow:0 0 0 0 rgba(255,94,122,.55)}70%{box-shadow:0 0 0 12px rgba(255,94,122,0)}100%{box-shadow:0 0 0 0 rgba(255,94,122,0)}}
 @media (max-width:640px){.alertas-dia{grid-template-columns:auto 1fr;padding:18px 16px}.alertas-dia .btn{grid-column:1/-1;width:100%}}
 
+/* puerta con contraseña (v3) */
+#puerta-insc .explica{margin:0 0 14px;font-size:14px;color:var(--muted)}
+#puerta-insc .enlace{background:none;border:0;padding:6px 0;color:var(--acc2);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:block;margin-top:10px;text-align:left}
+#puerta-insc .enlace:disabled{opacity:.6;cursor:default}
+#c-codigo{letter-spacing:.4em;font-size:20px;text-align:center}
+
 </style></head><body>
 <div id="banda-local" class="banda-local" hidden>Vista local sin cifrar. No se publica esta carpeta.</div>
 
@@ -278,8 +284,9 @@ border:1px solid rgba(255,94,122,.45);border-radius:14px;background:linear-gradi
   <iframe title="Presentación" allow="fullscreen" allowfullscreen></iframe>
 </div>
 
-<script>window.__CFG={"cifrado": true, "modo": "inscripcion", "servidor": "https://script.google.com/macros/s/AKfycbwjTJ7fQVIzXKelM3nmi7HZLOFm2X5Ov5j7M-Wt7v0RCyWQrCejRhLI_39L0Wmov5vXzA/exec", "huella": "60d16585", "instalaciones": ["Hospital Regional Rafael Hern\u00e1ndez", "Policl\u00ednica Gustavo A. Ros", "Policl\u00ednica Especializada Rodrigo Hidalgo", "Hospital Dionisio Arrocha", "Policl\u00ednica Pablo Espinosa", "Policl\u00ednica de Volc\u00e1n", "Policl\u00ednica de Boquete", "Policl\u00ednica de Dival\u00e1", "ULAPS de Dolega", "CAPPS (centros de atenci\u00f3n primaria)", "Epidemiolog\u00eda Regional", "Otra instalaci\u00f3n"], "dominios": ["css.gob.pa"], "titulo_privacidad": "Aviso de privacidad", "privacidad": {"que_se_guarda": "Su nombre, su cargo, su instalaci\u00f3n y su correo; la fecha de su inscripci\u00f3n, la fecha de su primer y de su \u00faltimo acceso, y cu\u00e1ntas veces ha entrado. No se pide c\u00e9dula ni se guarda qu\u00e9 presentaciones o documentos abre.", "para_que": "Saber qu\u00e9 personal de la Caja de Seguro Social consulta el material, avisarle cuando se actualice, y poder suspender el acceso de una persona si hiciera mal uso del portal.", "quien_lo_ve": "Solo el Dr. Manuel S. Nazas R., desde una hoja privada de su cuenta personal de Google. No se publica, no se comparte con otras personas ni se usa para otra finalidad. Google presta el servicio donde se guarda la hoja.", "sus_derechos": "Puede pedir que se corrija o se borre su inscripci\u00f3n escribiendo a mnazas@css.gob.pa. Si la borran, podr\u00e1 inscribirse de nuevo cuando quiera.", "aceptacion": "He le\u00eddo el aviso de privacidad y acepto que se guarden estos datos para ese fin."}, "puerta_imagen": "img/hero-baru.webp"};</script>
+<script>window.__CFG={"cifrado": true, "modo": "inscripcion", "servidor": "https://script.google.com/macros/s/AKfycbwjTJ7fQVIzXKelM3nmi7HZLOFm2X5Ov5j7M-Wt7v0RCyWQrCejRhLI_39L0Wmov5vXzA/exec", "huella": "60d16585", "instalaciones": ["Hospital Regional Rafael Hern\u00e1ndez", "Policl\u00ednica Gustavo A. Ros", "Policl\u00ednica Especializada Rodrigo Hidalgo", "Hospital Dionisio Arrocha", "Policl\u00ednica Pablo Espinosa", "Policl\u00ednica de Volc\u00e1n", "Policl\u00ednica de Boquete", "Policl\u00ednica de Dival\u00e1", "ULAPS de Dolega", "CAPPS (centros de atenci\u00f3n primaria)", "Epidemiolog\u00eda Regional", "Otra instalaci\u00f3n"], "dominios": ["css.gob.pa"], "titulo_privacidad": "Aviso de privacidad", "privacidad": {"que_se_guarda": "Su nombre, su cargo, su instalaci\u00f3n y su correo; la fecha de su inscripci\u00f3n y de la confirmaci\u00f3n de su correo, la fecha de su primer y de su \u00faltimo acceso, y cu\u00e1ntas veces ha entrado. Su contrase\u00f1a no se guarda: solo queda una huella cifrada que no permite conocerla ni recuperarla, ni siquiera a Epidemiolog\u00eda Regional. No se pide c\u00e9dula ni se guarda qu\u00e9 presentaciones o documentos abre.", "para_que": "Saber qu\u00e9 personal de la Caja de Seguro Social consulta el material, avisarle cuando se actualice, y poder suspender el acceso de una persona si hiciera mal uso del portal.", "quien_lo_ve": "Solo el Dr. Manuel S. Nazas R., desde una hoja privada de su cuenta personal de Google. No se publica, no se comparte con otras personas ni se usa para otra finalidad. Google presta el servicio donde se guarda la hoja.", "sus_derechos": "Puede pedir que se corrija o se borre su inscripci\u00f3n escribiendo a mnazas@css.gob.pa. Si la borran, podr\u00e1 inscribirse de nuevo cuando quiera.", "aceptacion": "He le\u00eddo el aviso de privacidad y acepto que se guarden estos datos para ese fin."}, "puerta_imagen": "img/hero-baru.webp"};</script>
 <script>
+
 (function(){
 "use strict";
 var C=window.__CFG;           // {cifrado, salt, it}
@@ -520,7 +527,7 @@ function renderCuestionarios(S,Q){
      +'<div><dt>Qué registra</dt><dd>'+esc(c.registra)+'</dd></div>'
      +'<div><dt>Qué se obtiene</dt><dd>'+esc(c.produce)+'</dd></div>'
      +'<div><dt>Quién entrega el archivo</dt><dd>'+esc(c.entrega)+'</dd></div></dl>'
-     +'<a class="btn" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Abrir el tablero de campo</a></div></div>';
+     +'<a class="btn" href="'+esc(c.url||url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.boton||"Abrir el tablero de campo")+'</a></div></div>';
   });
   var K=S.configuracion;
   h+='</div><div class="entrega"><h3>Cómo llega el archivo de configuración</h3><p class="nota" style="margin:0">Lo entrega '+esc(K.quien)+'.</p><ol>'
@@ -600,7 +607,10 @@ async function entrar(clave,silencioso){
 /* ---- versión con inscripción: el servidor entrega la llave solo a quien está inscrito ---- */
 function servidor(d){
   var falla={ok:false,error:"No hubo conexión con el servidor. Revise su internet e intente de nuevo."};
-  var pedir=function(){return fetch(C.servidor,{method:"POST",body:JSON.stringify(d)}).then(function(r){return r.json();});};
+  /* Solo un fallo de red es "sin conexión". Si el servidor contesta algo que no es su respuesta (una página de
+     error de Google: cuenta llena, hoja sin permiso), se dice que el problema es del servidor (incidente del 18-dic-2026). */
+  var errServidor={ok:false,error:"El servidor del portal respondió con un error. Su internet funciona: avise a Epidemiología Regional."};
+  var pedir=function(){return fetch(C.servidor,{method:"POST",body:JSON.stringify(d)}).then(function(r){return r.text();}).then(function(t){try{return JSON.parse(t);}catch(e){return errServidor;}});};
   /* Entrar se puede repetir sin riesgo; inscribir no, para no registrar dos veces. */
   return pedir().catch(function(){
     if(d.accion==="inscribir") return falla;
@@ -685,6 +695,7 @@ async function iniciar(){
 }
 iniciar().catch(function(e){ var a=$("#aviso-clave"); if(a) a.textContent="Error al iniciar: "+e.message; $("#puerta").hidden=false; });
 })();
+
 
 </script>
 </body></html>
