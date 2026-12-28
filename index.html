@@ -216,6 +216,26 @@ border:1px solid rgba(255,94,122,.45);border-radius:14px;background:linear-gradi
 #puerta-insc .enlace{background:none;border:0;padding:6px 0;color:var(--acc2);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:block;margin-top:10px;text-align:left}
 #puerta-insc .enlace:disabled{opacity:.6;cursor:default}
 #c-codigo{letter-spacing:.4em;font-size:20px;text-align:center}
+/* secciones por tema (28-dic-2026) */
+.preg{font:600 24px/1.2 var(--serif);margin:0 0 14px}.tres{display:grid;gap:16px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}.tres h4{font-size:15px;color:var(--acc2);margin:0 0 10px}
+.cu{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 12px}.cu b{font:600 18px/1.25 var(--serif)}.cu details b{font:600 14px var(--sans)}.cu p{margin:6px 0;color:var(--muted);font-size:15px}
+.temas{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.temas.anchos{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+.tema{text-align:left;display:flex;flex-direction:column;gap:10px;padding:22px;min-height:210px;background:var(--panel);border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .2s}
+.tema:hover{border-color:var(--acc)}
+.tema b{font:600 28px/1.1 var(--serif)}.tema b.chico{font-size:23px}.tema .baj{color:var(--muted);font-size:15px}
+.tema .pie{margin-top:auto;display:flex;justify-content:space-between;gap:10px;color:var(--acc2);font-size:14px}
+.tema .act{align-self:flex-start;font-size:13px;color:#02222b;background:var(--acc);border-radius:999px;padding:2px 10px;font-weight:600}
+.cab{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 18px}.cab h3{font:600 30px/1.1 var(--serif);margin:0;flex:1 1 12rem}
+.princ{background:var(--panel2);border:1px solid var(--acc);border-radius:14px;padding:24px;margin:0 0 22px}
+.princ h4{font:600 24px/1.2 var(--serif);margin:4px 0 8px}.princ p{margin:0 0 16px;max-width:44rem}
+.gr{font-size:14px;color:var(--acc2);font-weight:600}
+.tarjeta.coord{border-style:dashed}
+details.mas{font-size:14px;color:var(--muted)}details.mas summary{cursor:pointer;color:var(--acc2);min-height:32px}details.mas p{margin:6px 0;font-size:14px;color:var(--muted)}
+.doc{border-left-width:1px;border-left-color:var(--line)}.doc.abre{border-color:var(--acc)}.doc .btn{justify-self:start}.doc .est{font-size:14px;color:var(--muted)}
+.princ details.mas{margin-top:14px}
+@media(max-width:640px){.princ .btn,.tarjeta .btn{width:100%}.tema{min-height:0}}
+@media(max-width:640px){#visor .bar{flex-wrap:wrap}#visor .bar b{flex:1 1 100%}#visor .bar .btn{flex:1 1 0;padding:0 8px;font-size:14px}#visor-pantalla{display:none}#visor .carga{inset:104px 0 0}}
 
 </style></head><body>
 <div id="banda-local" class="banda-local" hidden>Vista local sin cifrar. No se publica esta carpeta.</div>
@@ -275,13 +295,13 @@ border:1px solid rgba(255,94,122,.45);border-radius:14px;background:linear-gradi
   <footer class="pie-sitio" id="pie"></footer>
 </div>
 
-<div id="visor" role="dialog" aria-modal="true" aria-label="Presentación">
+<div id="visor" role="dialog" aria-modal="true" aria-label="Material del portal">
   <div class="bar"><b id="visor-titulo"></b>
     <button class="btn sec" id="visor-pantalla" type="button">Pantalla completa</button>
     <button class="btn sec" id="visor-pestana" type="button">Pestaña nueva</button>
-    <button class="btn" id="visor-cerrar" type="button">Cerrar</button></div>
-  <div class="carga">Abriendo la presentación…</div>
-  <iframe title="Presentación" allow="fullscreen" allowfullscreen></iframe>
+    <button class="btn" id="visor-cerrar" type="button">Volver al portal</button></div>
+  <div class="carga">Abriendo…</div>
+  <iframe title="Material" allow="fullscreen" allowfullscreen></iframe>
 </div>
 
 <script>window.__CFG={"cifrado": true, "modo": "inscripcion", "servidor": "https://script.google.com/macros/s/AKfycbwjTJ7fQVIzXKelM3nmi7HZLOFm2X5Ov5j7M-Wt7v0RCyWQrCejRhLI_39L0Wmov5vXzA/exec", "huella": "60d16585", "instalaciones": ["Hospital Regional Rafael Hern\u00e1ndez", "Policl\u00ednica Gustavo A. Ros", "Policl\u00ednica Especializada Rodrigo Hidalgo", "Hospital Dionisio Arrocha", "Policl\u00ednica Pablo Espinosa", "Policl\u00ednica de Volc\u00e1n", "Policl\u00ednica de Boquete", "Policl\u00ednica de Dival\u00e1", "ULAPS de Dolega", "CAPPS (centros de atenci\u00f3n primaria)", "Epidemiolog\u00eda Regional", "Otra instalaci\u00f3n"], "dominios": ["css.gob.pa"], "titulo_privacidad": "Aviso de privacidad", "privacidad": {"que_se_guarda": "Su nombre, su cargo, su instalaci\u00f3n y su correo; la fecha de su inscripci\u00f3n y de la confirmaci\u00f3n de su correo, la fecha de su primer y de su \u00faltimo acceso, y cu\u00e1ntas veces ha entrado. Su contrase\u00f1a no se guarda: solo queda una huella cifrada que no permite conocerla ni recuperarla, ni siquiera a Epidemiolog\u00eda Regional. No se pide c\u00e9dula ni se guarda qu\u00e9 presentaciones o documentos abre.", "para_que": "Saber qu\u00e9 personal de la Caja de Seguro Social consulta el material, avisarle cuando se actualice, y poder suspender el acceso de una persona si hiciera mal uso del portal.", "quien_lo_ve": "Solo el Dr. Manuel S. Nazas R., desde una hoja privada de su cuenta personal de Google. No se publica, no se comparte con otras personas ni se usa para otra finalidad. Google presta el servicio donde se guarda la hoja.", "sus_derechos": "Puede pedir que se corrija o se borre su inscripci\u00f3n escribiendo a mnazas@css.gob.pa. Si la borran, podr\u00e1 inscribirse de nuevo cuando quiera.", "aceptacion": "He le\u00eddo el aviso de privacidad y acepto que se guarden estos datos para ese fin."}, "puerta_imagen": "img/hero-baru.webp"};</script>
@@ -315,14 +335,6 @@ async function traer(ruta){
   var b=await r.arrayBuffer();
   return C.cifrado?descifra(b,llaveCache):b;
 }
-
-/* ---- iconos ---- */
-var ICONOS={
- brotes:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19c.6-3.4 2.9-5 5.5-5s4.9 1.6 5.5 5M15 14.2c2.4-.3 4.4.9 5 4.3"/></svg>',
- perifoco:'<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/><circle cx="12" cy="14" r="2.6"/><path d="M12 11.4V9"/></svg>',
- vacunacion:'<svg viewBox="0 0 24 24"><path d="M14 4l6 6M16 6l-9 9-1 4 4-1 9-9M4 20l3-3M12 8l4 4"/></svg>',
- desastres:'<svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>'
-};
 
 /* ---- render ---- */
 function fondo(el,ruta){ if(ruta) el.style.backgroundImage='url("'+ruta+'")'; }
@@ -479,60 +491,90 @@ function renderBoletines(S,B){
   }
   pinta();
 }
+/* ---- secciones por tema: el reparto está en los índices; lo que un índice no reparta cae en "Otros" ---- */
+function porId(items){var m={};items.forEach(function(x){m[x.id]=x;});return m;}
+function sinRepartir(items,grupos){
+  var v={}; grupos.forEach(function(g){g.items.forEach(function(x){v[x.id||x]=1;});});
+  return items.filter(function(x){return !v[x.id];});
+}
+function masInfo(pares){
+  return '<details class="mas"><summary>Más información</summary>'+pares.map(function(a){return '<p><b>'+esc(a[0])+':</b> '+esc(a[1])+'</p>';}).join("")+'</details>';
+}
+function hoyLocal(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+function cabTema(nombre,estado){
+  return '<div class="cab"><button type="button" class="btn sec" data-temas>Todos los temas</button><h3 tabindex="-1">'+esc(nombre)+'</h3>'+(estado?'<span class="chip">'+esc(estado)+'</span>':'')+'</div>';
+}
+function enfocaTema(zona){
+  var h=zona.querySelector(".cab h3"); if(!h) return;
+  h.focus({preventScroll:true}); if(zona.getBoundingClientRect().top<0) zona.closest("section").scrollIntoView();
+}
 function renderTableros(S,T){
-  var h=cinta("tableros",S)+'<p class="nota">'+esc(T.nota)+'</p><div class="rejilla">';
-  T.items.forEach(function(t){
-    h+='<div class="tarjeta"><div class="cuerpo"><div class="chips"><span class="chip">'+esc(t.tipo)+'</span><span class="chip">'+esc(t.taller)+'</span></div>'
-     +'<h4>'+esc(t.titulo)+'</h4><p>'+esc(t.uso)+'</p>'
-     +'<p class="dato'+(t.archivo?'':' reservado')+'"><b>Datos:</b> '+esc(t.datos)+'</p>'
-     +'<p class="dato"><b>Cómo se obtiene:</b> '+esc(t.entrega)+'</p>'
-     +(t.archivo?'<button class="btn" data-abrir="'+esc(t.archivo)+'" data-titulo="'+esc(t.titulo)+'">Abrir</button>'
-                :'<span class="btn sec sin-abrir" aria-disabled="true">No se publica aquí</span>')
-     +'</div></div>';
-  });
-  document.getElementById("tableros").innerHTML=h+'</div>';
+  var M=porId(T.items), temas=(T.temas||[]).slice(), otros=sinRepartir(T.items,temas);
+  if(otros.length) temas.push({id:"otros",nombre:"Otros",bajada:"Otros tableros y hojas de trabajo.",items:otros.map(function(x){return {id:x.id,grupo:x.tipo,breve:x.uso,boton:"Abrir"};})});
+  document.getElementById("tableros").innerHTML=cinta("tableros",S)+'<div class="zona"></div>';
+  var z=$("#tableros .zona");
+  function estado(t){return t.estado&&(!t.estado_hasta||hoyLocal()<=t.estado_hasta)?t.estado:"";}
+  function boton(x,c){var t=M[x.id];
+    return t.archivo?'<button type="button" class="btn'+c+'" data-abrir="'+esc(t.archivo)+'" data-titulo="'+esc(t.titulo)+'">'+esc(x.boton)+'</button>'
+                    :'<span class="btn sec sin-abrir" aria-disabled="true">No se publica aquí</span>';}
+  function mas(x){var t=M[x.id]; return masInfo([["Para qué sirve",t.uso],["Datos",t.datos],["Cómo se obtiene",t.entrega]]);}
+  function inicio(){
+    z.innerHTML='<p class="nota">'+esc(T.nota)+'</p><div class="temas">'+temas.map(function(t){var e=estado(t),n=t.items.length;
+      return '<button type="button" class="tema" data-tema="'+esc(t.id)+'">'+(e?'<span class="act">'+esc(e)+'</span>':'')+'<b>'+esc(t.nombre)+'</b><span class="baj">'+esc(t.bajada)+'</span>'
+       +'<span class="pie"><span>'+n+(n===1?' material':' materiales')+'</span><span>Entrar</span></span></button>';}).join("")+'</div>';
+  }
+  function tema(id){
+    var t=temas.filter(function(x){return x.id===id;})[0], p=t.items[0];
+    z.innerHTML=cabTema(t.nombre,estado(t))+'<div class="princ"><span class="gr">'+esc(p.grupo)+'</span><h4>'+esc(p.titulo||M[p.id].titulo)+'</h4><p>'+esc(p.breve)+'</p>'+boton(p,"")+mas(p)+'</div><div class="rejilla">'
+     +t.items.slice(1).map(function(x){return '<div class="tarjeta'+(/coordinaci/i.test(x.grupo)?' coord':'')+'"><div class="cuerpo"><span class="gr">'+esc(x.grupo)+'</span><h4>'+esc(x.titulo||M[x.id].titulo)+'</h4><p>'+esc(x.breve)+'</p>'+mas(x)+boton(x," sec")+'</div></div>';}).join("")+'</div>';
+    enfocaTema(z);
+  }
+  z.onclick=function(e){var b=e.target.closest("button"); if(!b) return; if(b.dataset.tema) tema(b.dataset.tema); else if("temas" in b.dataset) inicio();};
+  inicio();
 }
 function renderGuias(S,G){
-  var tipos=G.tipos, sel="Todas";
-  var h=cinta("guias",S)+'<p class="nota">'+esc(G.nota)+'</p>'
-   +'<div class="herram"><label class="sr" for="q-guia">Buscar guía</label><input id="q-guia" type="search" placeholder="Buscar por título, tema u origen">'
-   +'<div class="filtros" id="f-guia"></div></div><p class="nota" id="n-guia"></p><ul class="lista" id="l-guia"></ul>';
-  document.getElementById("guias").innerHTML=h;
-  var fil=$("#f-guia"), q=$("#q-guia"), ul=$("#l-guia"), n=$("#n-guia");
-  function pinta(){
-    var t=normaliza(q.value), r=G.items.filter(function(g){
-      if(sel!=="Todas"&&g.tipo!==sel) return false;
-      return !t||normaliza([g.titulo,g.origen,g.tipo,g.uso,(g.tema||[]).join(" ")].join(" ")).indexOf(t)>=0;});
-    n.textContent=r.length+" de "+G.items.length+" fichas";
-    ul.innerHTML=r.length?r.map(function(g){
-      return '<li class="ficha"><div class="chips"><span class="chip">'+esc(g.tipo)+'</span>'+(g.anio?'<span class="chip">'+g.anio+'</span>':'')+'</div>'
-       +'<h4>'+esc(g.titulo)+'</h4><p class="uso">'+esc(g.uso)+'</p>'
-       +'<div class="pie"><span>Origen: <b>'+esc(g.origen)+'</b></span><span>Dónde: <b>'+esc(g.ubicacion)+'</b></span>'
-       +(g.enlace?'<a href="'+esc(g.enlace)+'" target="_blank" rel="noopener noreferrer">'+(/^https:\/\/(drive|docs)\.google\.com\//.test(g.enlace)?'Abrir en Google Drive':'Fuente oficial')+'</a>':'')+'</div>'
-       +(g.archivo?'<button class="btn" data-abrir="'+esc(g.archivo)+'" data-titulo="'+esc(g.titulo)+'">Abrir documento</button>':'')+'</li>';}).join("")
-     :'<li class="vacio">Ninguna ficha coincide con la búsqueda.</li>';
+  var M=porId(G.items), temas=(G.temas||[]).slice(), otros=sinRepartir(G.items,temas), actual=null;
+  if(otros.length) temas.push({id:"sin-tema",nombre:"Otros documentos",bajada:"Documentos de otros temas.",items:otros.map(function(x){return x.id;})});
+  document.getElementById("guias").innerHTML=cinta("guias",S)
+   +'<div class="herram"><label class="sr" for="q-guia">Buscar guía</label><input id="q-guia" type="search" placeholder="Buscar en todos los temas: título, asunto u origen"></div><div class="zona" id="l-guia"></div>';
+  var q=$("#q-guia"), z=$("#l-guia");
+  function ficha(g){
+    return '<li class="ficha doc'+(g.archivo?' abre':'')+'"><div class="chips"><span class="chip">'+esc(g.tipo)+'</span>'+(g.anio?'<span class="chip">'+esc(g.anio)+'</span>':'')+'</div>'
+     +'<h4>'+esc(g.titulo)+'</h4><p class="uso">'+esc(g.uso)+'</p>'
+     +(g.archivo?'<button type="button" class="btn" data-abrir="'+esc(g.archivo)+'" data-titulo="'+esc(g.titulo)+'">Abrir documento</button>'
+       :g.enlace?'':'<span class="est">Se solicita a Epidemiología Regional</span>')
+     +'<div class="pie"><span>Origen: <b>'+esc(g.origen)+'</b></span>'
+     +(g.enlace?'<a href="'+esc(g.enlace)+'" target="_blank" rel="noopener noreferrer">'+(/^https:\/\/(drive|docs)\.google\.com\//.test(g.enlace)?'Abrir en Google Drive':'Fuente oficial')+'</a>':'')+'</div></li>';
   }
-  ["Todas"].concat(tipos).forEach(function(t){
-    var b=document.createElement("button"); b.type="button"; b.textContent=t; b.setAttribute("aria-pressed",t===sel?"true":"false");
-    b.onclick=function(){sel=t;[].forEach.call(fil.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});pinta();};
-    fil.appendChild(b);
-  });
+  function pinta(){
+    var t=normaliza(q.value.trim()), d=temas.filter(function(x){return x.id===actual;})[0];
+    if(t){
+      var r=[]; temas.forEach(function(d){d.items.forEach(function(i){var g=M[i];
+        if(normaliza([d.nombre,g.titulo,g.origen,g.tipo,g.uso,(g.tema||[]).join(" ")].join(" ")).indexOf(t)>=0) r.push(g);});});
+      z.innerHTML='<p class="nota" role="status">'+(r.length===1?'1 documento':r.length+' documentos')+' en todos los temas</p><ul class="lista">'+(r.map(ficha).join("")||'<li class="vacio">Ningún documento coincide. Pruebe con otra palabra.</li>')+'</ul>';
+    }else if(d){
+      z.innerHTML=cabTema(d.nombre)+'<ul class="lista">'+d.items.map(function(i){return ficha(M[i]);}).join("")+'</ul>';
+    }else{
+      z.innerHTML='<div class="temas anchos">'+temas.map(function(d){
+        var n=d.items.length, a=d.items.filter(function(i){return M[i].archivo;}).length;
+        return '<button type="button" class="tema" data-tema="'+esc(d.id)+'"><b class="chico">'+esc(d.nombre)+'</b><span class="baj">'+esc(d.bajada)+'</span><span class="pie"><span>'+n+(n===1?' documento':' documentos')
+         +(a?', '+a+(a===1?' se abre aquí':' se abren aquí'):'')+'</span><span>Entrar</span></span></button>';}).join("")+'</div>';
+    }
+  }
+  z.onclick=function(e){var b=e.target.closest("button"); if(!b) return;
+    if(b.dataset.tema){actual=b.dataset.tema;pinta();enfocaTema(z);} else if("temas" in b.dataset){actual=null;pinta();}};
   q.oninput=pinta; pinta();
 }
 function renderCuestionarios(S,Q){
-  var url=S.tablero_url, h=cinta("cuestionarios",S)+'<div class="cuest">';
-  Q.items.forEach(function(c){
-    h+='<div class="tarjeta"><div class="cuerpo"><div class="icono">'+(ICONOS[c.id]||"")+'</div><h4>'+esc(c.titulo)+'</h4><dl>'
-     +'<div><dt>Cuándo usarlo</dt><dd>'+esc(c.cuando)+'</dd></div>'
-     +'<div><dt>Qué registra</dt><dd>'+esc(c.registra)+'</dd></div>'
-     +'<div><dt>Qué se obtiene</dt><dd>'+esc(c.produce)+'</dd></div>'
-     +'<div><dt>Quién entrega el archivo</dt><dd>'+esc(c.entrega)+'</dd></div></dl>'
-     +'<a class="btn" href="'+esc(c.url||url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.boton||"Abrir el tablero de campo")+'</a></div></div>';
-  });
-  var K=S.configuracion;
-  h+='</div><div class="entrega"><h3>Cómo llega el archivo de configuración</h3><p class="nota" style="margin:0">Lo entrega '+esc(K.quien)+'.</p><ol>'
-   +K.pasos.map(function(p){return "<li><span>"+esc(p)+"</span></li>";}).join("")+'</ol><p class="aviso">'+esc(K.aviso)+'</p></div>';
-  document.getElementById("cuestionarios").innerHTML=h;
+  var M=porId(Q.items), K=S.configuracion, grupos=(Q.grupos||[]).slice(), otros=sinRepartir(Q.items,grupos);
+  if(otros.length) grupos.push({nombre:"Otros",items:otros.map(function(x){return {id:x.id,titulo:x.titulo,breve:x.registra};})});
+  document.getElementById("cuestionarios").innerHTML=cinta("cuestionarios",S)
+   +'<div class="princ"><h4>EPICSSCH Campo</h4><p>Una sola aplicación para los '+(Q.items.length===6?'seis':Q.items.length)+' cuestionarios. Funciona sin conexión; el cuestionario que aparece depende del archivo que le entrega Epidemiología Regional.</p>'
+   +'<a class="btn" href="'+esc(S.tablero_url)+'" target="_blank" rel="noopener noreferrer">Abrir la aplicación</a>'
+   +'<details class="mas"><summary>Cómo llega el archivo que la habilita</summary><p>Lo entrega '+esc(K.quien)+'.</p><ol>'+K.pasos.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+'</ol><p>'+esc(K.aviso)+'</p></details></div>'
+   +'<h3 class="preg">¿Qué necesita registrar?</h3><div class="tres">'+grupos.map(function(g){
+      return '<div><h4>'+esc(g.nombre)+'</h4>'+g.items.map(function(x){var c=M[x.id];
+        return '<div class="cu"><b>'+esc(x.titulo)+'</b><p>'+esc(x.breve)+'</p>'+masInfo([["Cuándo usarlo",c.cuando],["Qué registra",c.registra],["Qué se obtiene",c.produce],["Archivo",c.entrega]])+'</div>';}).join("")+'</div>';}).join("")+'</div>';
 }
 function renderPie(S){
   document.getElementById("pie").innerHTML='<div class="env"><div class="linea"></div><p><strong>'+esc(S.firma)+'</strong><br>'+esc(S.unidad)+'</p>'
@@ -552,7 +594,15 @@ var textoActual=null, pdfActual=null;
    se lo entrega por window.nazasLienzoHtml (el mismo mecanismo del aula de UDELAS) y se escribe
    en el marco, sin pedirlo otra vez. */
 function escribirDeck(win,texto){
+  /* Un tablero que necesita empezar de nuevo no puede recargarse: cargaría el portal. Se lo pide a esta función. */
+  win.nazasReabrir=function(){setTimeout(function(){reabrir(win,texto);},0);};   /* lo escribe el portal, no el marco que se cierra */
   win.nazasLienzoHtml=texto; win.document.open(); win.document.write(texto); win.document.close();
+}
+function reabrir(win,texto){
+  var f=$("#visor iframe");
+  if(f.contentWindow===win){ var n=f.cloneNode(false); n.removeAttribute("src"); f.parentNode.replaceChild(n,f); escribirDeck(n.contentWindow,texto); return; }
+  var vez=0; win.location.replace("about:blank");
+  var t=setInterval(function(){ vez++; try{ if(win.location.href==="about:blank"){clearInterval(t);escribirDeck(win,texto);} }catch(e){} if(vez>50) clearInterval(t); },100);
 }
 async function abrirDeck(ruta,titulo){
   var v=$("#visor"), f=$("#visor iframe");
@@ -573,7 +623,7 @@ async function abrirDeck(ruta,titulo){
 }
 function cerrarDeck(){
   var v=$("#visor"); v.classList.remove("abierto"); try{$("#visor iframe").contentWindow.document.open();$("#visor iframe").contentWindow.document.close();}catch(e){}
-  document.body.style.overflow=""; $("#visor .carga").textContent="Abriendo la presentación…";
+  document.body.style.overflow=""; $("#visor .carga").textContent="Abriendo…";
 }
 function eventos(){
   document.addEventListener("click",function(e){
